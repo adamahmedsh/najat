@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>نَجاة | بداية جديدة</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080d0b;
+  --panel:#101915;
+  --panel2:#15231c;
+  --green:#37d68a;
+  --green2:#1eaa69;
+  --white:#f2f8f4;
+  --muted:#91a59a;
+  --border:#23362b;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+}
+
+button,input,textarea{font:inherit}
+
+button{cursor:pointer}
+
+header{
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:#080d0bf2;
+  backdrop-filter:blur(12px);
+  z-index:10;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:900;
+  color:var(--green);
+}
+
+.logo small{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:3px;
+  text-align:center;
+}
+
+nav{display:flex;gap:22px}
+
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+
+nav a:hover{color:var(--green)}
+
+.hero{
+  padding:75px 20px 45px;
+  text-align:center;
+  max-width:850px;
+  margin:auto;
+}
+
+.tag{
+  display:inline-block;
+  border:1px solid #286343;
+  color:var(--green);
+  background:#10291c;
+  padding:6px 16px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(36px,7vw,65px);
+  line-height:1.4;
+  font-weight:900;
+}
+
+.hero h1 span{color:var(--green)}
+
+.hero p{
+  color:var(--muted);
+  line-height:2;
+  margin:15px auto 25px;
+  max-width:550px;
+}
+
+.btn{
+  background:var(--green);
+  color:#06140c;
+  border:none;
+  padding:12px 26px;
+  border-radius:10px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:#65eaa7;
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--white);
+  padding:10px 20px;
+  border-radius:10px;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+.section-title{
+  font-size:22px;
+  margin:30px 0 18px;
+}
+
+.section-title span{color:var(--green)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:17px;
+}
+
+.card:hover{border-color:#347b53}
+
+.card h3{
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.stat{
+  color:var(--green);
+  font-size:37px;
+  font-weight:900;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.progress-bg{
+  background:#26362d;
+  height:9px;
+  border-radius:20px;
+  margin:17px 0 8px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  background:var(--green);
+  height:100%;
+  width:0%;
+  transition:.4s;
+}
+
+.challenge{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px;
+  background:var(--panel2);
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+.challenge input{
+  accent-color:var(--green);
+  width:19px;
+  height:19px;
+}
+
+.challenge span{
+  font-size:14px;
+}
+
+.challenge.done span{
+  color:var(--muted);
+  text-decoration:line-through;
+}
+
+.moods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+.mood{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:12px;
+  padding:12px 16px;
+}
+
+.mood.active{
+  border-color:var(--green);
+  background:#173a27;
+}
+
+textarea{
+  width:100%;
+  min-height:100px;
+  resize:vertical;
+  background:#0a110d;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:white;
+  padding:13px;
+  outline:none;
+  margin:12px 0;
+}
+
+textarea:focus{border-color:var(--green)}
+
+.tool{
+  padding:17px;
+  border-radius:12px;
+  background:var(--panel2);
+  margin-bottom:12px;
+}
+
+.tool h3{color:var(--green);margin-bottom:7px}
+
+.tool p{font-size:13px;color:var(--muted);line-height:2}
+
+footer{
+  text-align:center;
+  border-top:1px solid var(--border);
+  margin-top:55px;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2.2;
+}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#173a27;
+  color:white;
+  padding:12px 22px;
+  border-radius:10px;
+  display:none;
+  z-index:20;
+}
+
+@media(max-width:600px){
+  header{padding:13px 18px}
+  nav{gap:10px}
+  nav a{font-size:11px}
+  .hero{padding-top:50px}
+  .container{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    نَجاة
+    <small>NAJAT</small>
+  </div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#progress">تقدمي</a>
+    <a href="#challenges">التحديات</a>
+    <a href="#help">المساعدة</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <span class="tag">مساحتك الآمنة للتغيير</span>
+
+  <h1>
+    كل يوم فرصة<br>
+    <span>لبداية جديدة</span>
+  </h1>
+
+  <p>
+    مش مطلوب منك تكون مثالي.
+    المطلوب إنك تاخد خطوة صغيرة كل يوم،
+    وتتعلم تكون أقوى وأكثر وعيًا بنفسك.
+  </p>
+
+  <button class="btn" onclick="startJourney()">
+    ابدأ رحلتك
+  </button>
+</section>
+
+<main class="container">
+
+  <section id="progress">
+    <h2 class="section-title">رحلتك <span>اليوم</span></h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="stat" id="days">0</div>
+        <div class="stat-label">يوم منذ بداية رحلتك</div>
+      </div>
+
+      <div class="card">
+        <div class="stat" id="tasks">0/5</div>
+        <div class="stat-label">المهام اليومية المكتملة</div>
+      </div>
+
+      <div class="card">
+        <div class="stat" id="percent">0%</div>
+        <div class="stat-label">إنجاز أهداف اليوم</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenges">
+    <h2 class="section-title">تحديات <span>اليوم</span></h2>
+
+    <div class="card">
+      <p>ابدأ بخطوات بسيطة. مش لازم تعمل كل حاجة مرة واحدة.</p>
+      <br>
+
+      <div id="challengeList">
+
+        <label class="challenge">
+          <input type="checkbox">
+          <span>الابتعاد عن الهاتف قبل النوم</span>
+        </label>
+
+        <label class="challenge">
+          <input type="checkbox">
+          <span>ممارسة نشاط تحبه لمدة 20 دقيقة</span>
+        </label>
+
+        <label class="challenge">
+          <input type="checkbox">
+          <span>قضاء وقت مع العائلة أو الأصدقاء</span>
+        </label>
+
+        <label class="challenge">
+          <input type="checkbox">
+          <span>ممارسة الرياضة أو المشي</span>
+        </label>
+
+        <label class="challenge">
+          <input type="checkbox">
+          <span>قراءة شيء مفيد أو تعلم مهارة جديدة</span>
+        </label>
+
+      </div>
+
+      <div class="progress-bg">
+        <div class="progress-fill" id="bar"></div>
+      </div>
+
+      <p id="taskMessage">كل خطوة صغيرة لها قيمة.</p>
+    </div>
+  </section>
+
+  <section id="mood">
+    <h2 class="section-title">كيف <span>تشعر اليوم؟</span></h2>
+
+    <div class="card">
+      <p>اختار أقرب شعور ليك. مفيش إجابة صح أو غلط.</p>
+
+      <div class="moods">
+        <button class="mood" data-mood="سعيد">😊 سعيد</button>
+        <button class="mood" data-mood="هادئ">😌 هادئ</button>
+        <button class="mood" data-mood="متوتر">😟 متوتر</button>
+        <button class="mood" data-mood="حزين">😔 حزين</button>
+        <button class="mood" data-mood="متعب">😴 متعب</button>
+      </div>
+
+      <textarea id="journal" placeholder="اكتب أفكارك أو حاجة حابب تتعلمها عن نفسك..."></textarea>
+
+      <button class="btn" onclick="saveJournal()">حفظ يومياتي</button>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2 class="section-title">أدوات <span>تساعدك</span></h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>🌿 لما تحس بضغط</h3>
+        <div class="tool">
+          <h3>غيّر المكان</h3>
+          <p>ابتعد عن المكان اللي بيسبب لك التوتر، وروح مكان مريح وآمن.</p>
+        </div>
+        <div class="tool">
+          <h3>تنفس بهدوء</h3>
+          <p>خد نفسًا ببطء، وركز على اللحظة الحالية.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⏳ خُد استراحة</h3>
+        <div class="tool">
+          <h3>أجّل القرار</h3>
+          <p>امنح نفسك وقتًا، وجرّب نشاطًا مختلفًا بدل الاستجابة للاندفاع.</p>
+        </div>
+        <div class="tool">
+          <h3>اتواصل مع شخص تثق به</h3>
+          <p>الكلام مع شخص داعم ممكن يساعدك تتعامل مع مشاعرك.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💚 تذكير مهم</h3>
+        <div class="tool">
+          <h3>أنت مش رقم</h3>
+          <p>قيمتك مش مرتبطة بعدد الأيام. التعثر لا يلغي تقدمك أو يستحق جلد الذات.</p>
+        </div>
+        <div class="tool">
+          <h3>اطلب المساعدة</h3>
+          <p>لو الموضوع مأثر على حياتك، التحدث مع مختص نفسي خطوة شجاعة.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2 class="section-title">أهدافي <span>الجديدة</span></h2>
+
+    <div class="card">
+      <h3>اكتب هدفًا صغيرًا لنفسك</h3>
+
+      <textarea id="goalInput" placeholder="مثلاً: أتعلم مهارة جديدة أو ألتزم بروتين نوم أفضل"></textarea>
+
+      <button class="btn" onclick="saveGoal()">إضافة الهدف</button>
+
+      <div id="goalList" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">رسالة <span>ليك</span></h2>
+
+    <div class="card" style="text-align:center;padding:35px">
+      <div style="font-size:35px">🌱</div>
+      <h3 style="color:var(--green);font-size:22px">لسه قدامك فرص كتير</h3>
+      <p>
+        متقارنش رحلتك بحد.
+        خليك رحيم بنفسك، واطلب المساعدة لما تحتاجها.
+        التغيير مش سباق، وكل يوم فرصة للتعلم.
+      </p>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin-top:30px">
+    <button class="btn-outline" onclick="resetToday()">
+      إعادة ضبط مهام اليوم
+    </button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="logo">نَجاة</div>
+  كل يوم فرصة جديدة 💚
+  <br>
+  هذا الموقع أداة دعم ذاتي، وليس بديلاً عن الرعاية النفسية المتخصصة.
+  <br>
+  بياناتك محفوظة محليًا على جهازك في هذه النسخة.
+  <br>
+  © 2026 NAJAT
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth()+1).padStart(2,'0') + '-' +
+    String(d.getDate()).padStart(2,'0');
+};
+
+function getData(){
+  try {
+    return JSON.parse(localStorage.getItem('najat_data')) || {};
+  } catch(e) {
+    return {};
+  }
+}
+
+let data = getData();
+
+function saveData(){
+  localStorage.setItem('najat_data',JSON.stringify(data));
+}
+
+function toast(message){
+  const t=$('toast');
+  t.textContent=message;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+function startJourney(){
+  if(!data.startDate){
+    data.startDate=today();
+    saveData();
+  }
+  $('progress').scrollIntoView({behavior:'smooth'});
+  update();
+}
+
+function update(){
+  if(data.startDate){
+    const start = new Date(data.startDate+'T00:00:00');
+    const now = new Date(today()+'T00:00:00');
+    const days = Math.max(1,Math.floor((now-start)/86400000)+1);
+    $('days').textContent=days;
+  }
+
+  if(data.taskDate!==today()){
+    data.taskDate=today();
+    data.tasks=[false,false,false,false,false];
+    saveData();
+  }
+
+  const tasks=data.tasks || [false,false,false,false,false];
+  const count=tasks.filter(Boolean).length;
+  const percentage=count*20;
+
+  $('tasks').textContent=count+'/5';
+  $('percent').textContent=percentage+'%';
+  $('bar').style.width=percentage+'%';
+
+  $('taskMessage').textContent =
+    count===5 ? 'أحسنت! أنجزت كل أهدافك اليوم 💚' :
+    count===0 ? 'ابدأ بأول خطوة بسيطة.' :
+    'تقدم جميل! كمل بالراحة.';
+
+  document.querySelectorAll('#challengeList input').forEach((input,i)=>{
+    input.checked=!!tasks[i];
+    input.parentElement.classList.toggle('done',!!tasks[i]);
+  });
+
+  saveData();
+}
+
+document.querySelectorAll('#challengeList input').forEach((input,i)=>{
+  input.addEventListener('change',()=>{
+    data.tasks[i]=input.checked;
+    saveData();
+    update();
+  });
+});
+
+document.querySelectorAll('.mood').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    data.mood=button.dataset.mood;
+    saveData();
+  });
+});
+
+function saveJournal(){
+  data.journal=$('journal').value;
+  data.journalDate=today();
+  saveData();
+  toast('تم حفظ يومياتك على جهازك 💚');
+}
+
+function saveGoal(){
+  const value=$('goalInput').value.trim();
+  if(!value)return toast('اكتب هدفك الأول.');
+
+  data.goals=data.goals||[];
+  data.goals.push(value);
+  saveData();
+  $('goalInput').value='';
+  renderGoals();
+  toast('تمت إضافة هدفك.');
+}
+
+function renderGoals(){
+  const list=$('goalList');
+  list.innerHTML='';
+
+  (data.goals||[]).forEach((goal,i)=>{
+    const item=document.createElement('div');
+    item.className='challenge';
+
+    const span=document.createElement('span');
+    span.textContent=goal;
+
+    const button=document.createElement('button');
+    button.className='btn-outline';
+    button.textContent='حذف';
+    button.onclick=()=>{
+      data.goals.splice(i,1);
+      saveData();
+      renderGoals();
+    };
+
+    item.append(span,button);
+    list.appendChild(item);
+  });
+}
+
+function resetToday(){
+  if(!confirm('هل تريد إعادة ضبط مهام اليوم؟'))return;
+  data.tasks=[false,false,false,false,false];
+  saveData();
+  update();
+  toast('تمت إعادة ضبط مهام اليوم.');
+}
+
+function load(){
+  update();
+  renderGoals();
+
+  if(data.mood){
+    document.querySelectorAll('.mood').forEach(b=>{
+      b.classList.toggle('active',b.dataset.mood===data.mood);
+    });
+  }
+
+  if(data.journalDate===today()){
+    $('journal').value=data.journal||'';
+  }
+}
+
+load();
+</script>
+
+</body>
+</html>
